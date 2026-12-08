@@ -1,0 +1,7 @@
+Flask
+Flask-Cors
+Flask-Limiter
+google-genai
+PyMuPDF
+python-dotenv
+gunicorn
