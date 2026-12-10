@@ -20,6 +20,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000").strip()
+
 DATABASE_PATH = os.getenv(
     "DATABASE_PATH",
     os.path.join(BASE_DIR, "users.db"),
@@ -346,9 +347,8 @@ def upload_too_large(error):
 # RUN
 # -------------------------------------------------------------------
 if __name__ == "__main__":
-    # Development only. Gunakan WSGI server untuk deployment.
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=int(os.getenv("PORT", "5000")),
         debug=False,
     )
