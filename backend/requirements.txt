@@ -6,16 +6,5 @@ PyMuPDF
 python-dotenv
 gunicorn
 
-# Database
-chromadb
-
-# Embedding
-sentence-transformers
-torch
-transformers
-
-# OpenAI API
-openai
-
 # Authentication
 Werkzeug
