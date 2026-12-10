@@ -3,6 +3,7 @@ import chromadb
 from sentence_transformers import SentenceTransformer
 import sys
 from pathlib import Path
+import json
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
 
@@ -199,6 +200,133 @@ def retrieve_cp_for_chunks(
 
     return retrieve_cp(query=query, top_k=top_k, chapters=chapters)
 
+def _parse_relation_ids(value):
+    """Mengubah metadata relasi menjadi list ID."""
+
+    if not value:
+        return []
+
+    if isinstance(value, list):
+        return [str(item) for item in value if item]
+
+    if isinstance(value, str):
+        try:
+            parsed = json.loads(value)
+
+            if isinstance(parsed, list):
+                return [
+                    str(item)
+                    for item in parsed
+                    if item
+                ]
+
+        except json.JSONDecodeError:
+            return []
+
+    return []
+
+
+def _get_chunks_by_ids(collection, chunk_ids, source_type):
+    """Mengambil chunk berdasarkan ID relasi."""
+
+    if not chunk_ids:
+        return []
+
+    results = collection.get(
+        ids=list(set(chunk_ids)),
+        include=["documents", "metadatas"]
+    )
+
+    chunks = []
+
+    for chunk_id, document, metadata in zip(
+        results.get("ids", []),
+        results.get("documents", []),
+        results.get("metadatas", [])
+    ):
+        metadata = dict(metadata or {})
+
+        chunks.append({
+            "id": chunk_id,
+            "content": document,
+            "source_type": source_type,
+            "chapter": metadata.get("chapter"),
+            "metadata": metadata,
+            "distance": None,
+            "similarity": None,
+            "score": None,
+            "retrieval_method": "relation"
+        })
+
+    return chunks
+
+
+def retrieve_related_chunks(semantic_chunks):
+    """
+    Mengambil pasangan teks dan visual berdasarkan
+    visual_chunk_ids dan text_chunk_ids.
+    """
+
+    related_text_ids = set()
+    related_visual_ids = set()
+
+    # Membaca relasi dari hasil semantic retrieval
+    for chunk in semantic_chunks:
+
+        metadata = chunk.get("metadata") or {}
+
+        if chunk["source_type"] == "text":
+
+            visual_ids = _parse_relation_ids(
+                metadata.get("visual_chunk_ids")
+            )
+
+            related_visual_ids.update(visual_ids)
+
+        elif chunk["source_type"] == "visual":
+
+            text_ids = _parse_relation_ids(
+                metadata.get("text_chunk_ids")
+            )
+
+            related_text_ids.update(text_ids)
+
+    # Mengambil pasangan dari ChromaDB
+    related_texts = _get_chunks_by_ids(
+        text_collection,
+        list(related_text_ids),
+        "text"
+    )
+
+    related_visuals = _get_chunks_by_ids(
+        visual_collection,
+        list(related_visual_ids),
+        "visual"
+    )
+
+    # Menghindari duplikasi
+    existing_ids = {
+        (chunk["source_type"], chunk["id"])
+        for chunk in semantic_chunks
+    }
+
+    related_chunks = []
+
+    for chunk in related_texts + related_visuals:
+
+        key = (
+            chunk["source_type"],
+            chunk["id"]
+        )
+
+        if key not in existing_ids:
+            existing_ids.add(key)
+            related_chunks.append(chunk)
+
+    return related_chunks
+
+
+
 def retrieve_multimodal(
     query: str,
     top_k: int = RETRIEVAL_TOP_K,
@@ -207,51 +335,132 @@ def retrieve_multimodal(
     chapter_boost: float = 0.03,
     min_similarity: float | None = None,
 ) -> dict:
-    """
-    Bab dipilih dari text dan visual saja, lalu CP diambil dari bab tersebut.
-    """
-    fetch_k = per_source_k if per_source_k is not None else top_k
 
-    # 1. Kandidat dari text dan visual
-    text_chunks = retrieve_text(query, top_k=fetch_k)
-    visual_chunks = retrieve_visual(query, top_k=fetch_k)
-    candidates = text_chunks + visual_chunks
-
-    # 2. Skor bab = similarity tertinggi (bukan jumlah)
-    chapter_scores = {}
-    for c in candidates:
-        ch = c.get("chapter")
-        if ch is None:
-            continue
-        weight = visual_weight if c["source_type"] == "visual" else 1.0
-        value = c["similarity"] * weight
-        chapter_scores[ch] = max(chapter_scores.get(ch, float("-inf")), value)
-
-    dominant_chapter = (
-        max(chapter_scores, key=chapter_scores.get) if chapter_scores else None
+    fetch_k = (
+        per_source_k
+        if per_source_k is not None
+        else top_k
     )
 
-    # 3. Skor akhir chunk dengan bonus bab dominan
-    for c in candidates:
-        weight = visual_weight if c["source_type"] == "visual" else 1.0
-        bonus = chapter_boost if c.get("chapter") == dominant_chapter else 0.0
-        c["score"] = c["similarity"] * weight + bonus
+    # 1. Semantic retrieval teks dan visual
+    text_chunks = retrieve_text(
+        query,
+        top_k=fetch_k
+    )
 
+    visual_chunks = retrieve_visual(
+        query,
+        top_k=fetch_k
+    )
+
+    candidates = text_chunks + visual_chunks
+
+    # 2. Menentukan bab dominan
+    chapter_scores = {}
+
+    for chunk in candidates:
+
+        chapter = chunk.get("chapter")
+
+        if chapter is None:
+            continue
+
+        weight = (
+            visual_weight
+            if chunk["source_type"] == "visual"
+            else 1.0
+        )
+
+        value = chunk["similarity"] * weight
+
+        chapter_scores[chapter] = max(
+            chapter_scores.get(
+                chapter,
+                float("-inf")
+            ),
+            value
+        )
+
+    dominant_chapter = (
+        max(chapter_scores, key=chapter_scores.get)
+        if chapter_scores
+        else None
+    )
+
+    # 3. Menghitung skor semantic retrieval
+    for chunk in candidates:
+
+        weight = (
+            visual_weight
+            if chunk["source_type"] == "visual"
+            else 1.0
+        )
+
+        bonus = (
+            chapter_boost
+            if chunk.get("chapter") == dominant_chapter
+            else 0.0
+        )
+
+        chunk["score"] = (
+            chunk["similarity"] * weight + bonus
+        )
+
+        chunk["retrieval_method"] = "semantic"
+
+    # 4. Filter similarity
     if min_similarity is not None:
-        candidates = [c for c in candidates if c["similarity"] >= min_similarity]
 
-    candidates.sort(key=lambda x: x["score"], reverse=True)
-    chunks = candidates[:top_k]
+        candidates = [
+            chunk
+            for chunk in candidates
+            if chunk["similarity"] >= min_similarity
+        ]
 
-    # 4. CP hanya diambil dari bab dominan
-    cp = None
+    # 5. Ranking semantic chunks
+    candidates.sort(
+        key=lambda x: x["score"],
+        reverse=True
+    )
+
+    semantic_chunks = candidates[:top_k]
+
+    # 6. Relational retrieval
+    related_chunks = retrieve_related_chunks(
+        semantic_chunks
+    )
+
+    # 7. Membatasi pasangan relasi pada bab dominan
     if dominant_chapter is not None:
-        cp_results = retrieve_cp(query, top_k=1, chapters=[dominant_chapter])
+
+        related_chunks = [
+            chunk
+            for chunk in related_chunks
+            if chunk.get("chapter") == dominant_chapter
+        ]
+
+    # 8. Menggabungkan hasil retrieval
+    final_chunks = semantic_chunks + related_chunks
+
+    # 9. Retrieval CP berdasarkan bab dominan
+    cp = None
+
+    if dominant_chapter is not None:
+
+        cp_results = retrieve_cp(
+            query=query,
+            top_k=1,
+            chapters=[dominant_chapter]
+        )
+
         cp = cp_results[0] if cp_results else None
 
     return {
         "dominant_chapter": dominant_chapter,
-        "chunks": chunks,
-        "cp": cp,
+        "chunks": final_chunks,
+        "semantic_chunks": semantic_chunks,
+        "related_chunks": related_chunks,
+        "cp": cp
     }
+
 
