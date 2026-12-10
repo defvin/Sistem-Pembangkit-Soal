@@ -93,3 +93,4 @@ def logout():
         "success": True,
         "message": "Logout berhasil."
     }), 200
+

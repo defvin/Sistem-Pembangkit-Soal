@@ -1,0 +1,145 @@
+RINGKASAN RETRIEVAL
+--------------------------------------------------------------------------------
+Jumlah materi : 5
+Jumlah CP     : 1
+
+[text  ] id=IPAS_CHUNK_0293 bab=BAB 5 sim=0.7663
+[text  ] id=IPAS_CHUNK_0295 bab=BAB 5 sim=0.7527
+[text  ] id=IPAS_CHUNK_0294 bab=BAB 5 sim=0.6739
+[text  ] id=IPAS_CHUNK_0280 bab=BAB 5 sim=0.6726
+[visual] id=IPAS_VISUAL_CHUNK_0162 bab=BAB 5 sim=0.6568
+[cp    ] id=IPAS_CP_0005 bab=BAB 5 sim=0.4720
+
+================================================================================
+SYSTEM INSTRUCTION (developer prompt):
+--------------------------------------------------------------------------------
+
+Kamu adalah penyusun soal pilihan ganda untuk mata pelajaran IPAS
+kelas V Sekolah Dasar.
+
+ATURAN UTAMA:
+1. Gunakan hanya informasi yang terdapat dalam konteks sumber materi (TEKS dan VISUAL) yang selaras dengan acuan Capaian Pembelajaran (CP) pada bab yang sama.
+2. Perlakukan CP sebagai batas dan arah kompetensi (apa yang perlu diukur dari siswa), tetapi fakta spesifik untuk pertanyaan, opsi, dan pembahasan tetap harus berakar pada materi TEKS dan VISUAL.
+3. Jangan menambahkan fakta dari pengetahuan umum di luar konteks materi.
+4. Jangan membuat soal jika informasi yang diperlukan tidak tersedia.
+5. Jika sumber bertipe VISUAL, perlakukan isinya sebagai hasil pembacaan gambar/diagram/tabel; manfaatkan informasi struktur, bagian, urutan, atau hubungan yang tertulis di dalamnya secara hati-hati.
+6. Jika ada perbedaan detail antara sumber TEKS dan VISUAL pada topik yang sama, utamakan konsistensi dengan konteks yang paling eksplisit dan hindari membuat soal dari bagian yang ambigu.
+7. Setiap soal hanya memiliki satu jawaban yang benar.
+8. Buat empat opsi jawaban A, B, C, dan D.
+9. Opsi pengecoh harus masuk akal, tetapi tetap salah berdasarkan konteks.
+10. Hindari opsi yang memiliki lebih dari satu jawaban benar.
+11. Gunakan bahasa Indonesia yang jelas dan sesuai tingkat pemahaman siswa kelas V SD.
+12. Jangan mengulang pertanyaan dengan bentuk kalimat berbeda.
+13. Sesuaikan tingkat kesulitan dan Taksonomi Bloom dengan instruksi.
+14. Isi source_chunk_ids hanya dengan ID sumber yang benar-benar mendukung soal (utamakan ID sumber materi teks/visual, dan sertakan ID CP hanya jika CP tersebut secara langsung mendasari arah kompetensi soal).
+15. Jika konteks tidak cukup untuk membuat seluruh soal, jangan mengarang. Kembalikan hanya soal yang benar-benar didukung konteks.
+
+================================================================================
+USER PROMPT (contents):
+--------------------------------------------------------------------------------
+
+Buat soal pilihan ganda berdasarkan informasi berikut.
+
+TOPIK: Sistem pernafasan manusia
+JUMLAH SOAL YANG DIMINTA: 2
+TINGKAT KESULITAN: sedang
+TAKSONOMI BLOOM: C3
+
+KETENTUAN:
+- Buat tepat 2 soal jika konteks mencukupi.
+- Nomor soal dimulai dari 1.
+- Setiap soal memiliki opsi A, B, C, dan D.
+- Tentukan satu kunci jawaban yang benar.
+- Berikan pembahasan singkat berdasarkan konteks.
+- Cantumkan ID chunk sumber yang mendukung setiap soal.
+
+ACUAN CAPAIAN PEMBELAJARAN (CP - TERKAIT BAB):
+
+ACUAN CP 1
+ID: IPAS_CP_0005
+JENIS SUMBER: CP (Capaian Pembelajaran acuan kompetensi bab)
+BAB: BAB 5
+TOPIK: Bagaimana Kita Hidup dan Bertumbuh
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Topik: Bagaimana Kita Hidup dan Bertumbuh
+
+CP Pemahaman IPAS: Peserta didik dapat melakukan simulasi menggunakan gambar/bagan/alat/media sederhana tentang sistem organ tubuh manusia (sistem pernapasan, pencernaan) yang dikaitkan dengan cara menjaga kesehatan organ tubuhnya dengan benar.
+
+Tujuan Pembelajaran:
+1. Mengidentifikasi bagaimana bernapas membantu manusia melakukan aktivitas sehari-hari. 
+2. Menjelaskan peran makanan dan organ pencernaan untuk kelangsungan hidup. 
+3. Mendeskripsikan tahapan pertumbuhan manusia dan perubahan yang terjadi pada masa pubertas.
+
+
+KONTEKS MATERI (TEKS & VISUAL):
+
+SUMBER MATERI 1
+ID: IPAS_CHUNK_0293
+JENIS SUMBER: TEKS (materi tulisan)
+BAB: BAB 5
+TOPIK: Topik A
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Paru-paru terdiri atas satuan kecil yang dinamakan alveolus. Dalam alveolus, akan terjadi pertukaran udara antara oksigen yang kita hirup dengan karbon dioksida. Oksigen akan diedarkan ke seluruh tubuh. Sementara karbon dioksida dikeluarkan lewat hembusan napas. Paru-paru Diafragma Mengambil Napas Diafragma Mengembuskan Napas Gambar 5.3 Proses mengambil dan mengembuskan napas. Sumber: freepik.com/brgfx Diafragma Antara rongga dada dan rongga perut kita terdapat sekat pembatas berupa otot yang disebut diafragma.
+
+
+SUMBER MATERI 2
+ID: IPAS_CHUNK_0295
+JENIS SUMBER: TEKS (materi tulisan)
+BAB: BAB 5
+TOPIK: Topik A
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Mekanisme Pernapasan Manusia Tahap 1: Menarik napas Saat menarik napas, otot diafragma mengalami kontraksi dan paru-paru mengembang. Udara masuk melalui hidung menuju paru-paru. Kotoran akan disaring saat melewati hidung, trakea, dan bronkus. Tahap 2: Pertukaran oksigen dan karbon dioksida Di dalam alveoli terjadi pertukaran antara gas oksigen yang didapatkan dari luar tubuh dengan gas karbon dioksida yang terdapat di dalam darah. Pertukaran Gas pada Alveoli Alveoli Oksigen Karbon dioksida Dinding alveoli Udara CO2 O2 Pembuluh darah Sel-sel darah merah Karbon dioksida keluar Oksigen masuk Gambar 5.4 Proses mengambil dan mengembuskan napas. Sumber: shutterstock.com/Designua Tahap 3: Membuang napas Setelah terjadi pertukaran gas oksigen dan karbon dioksida di dalam alveoli, napas akan diembuskan. Otot diafragma akan relaksasi, paru-paru mengempis, dan gas karbon dioksida dikeluarkan melalui mulut/hidung .
+
+
+SUMBER MATERI 3
+ID: IPAS_CHUNK_0294
+JENIS SUMBER: TEKS (materi tulisan)
+BAB: BAB 5
+TOPIK: Topik A
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Ketika menarik napas, diafragma akan menekan ke bagian bawah tubuh sehingga paru-paru mengembang dan udara dari luar bisa masuk. Ketika kita membuang napas maka diafragma akan melengkung dan menekan ke bagian atas tubuh sehingga udara di dalam paru-paru keluar. Kosakata Baru alveolus: bagian di dalam paru-paru yang menjadi tempat pertukaran antara oksigen dan karbon dioksida oksigen: gas yang dibutuhkan oleh tubuh kita agar kita dapat tetap hidup karbon dioksida: salah satu gas yang dikeluarkan dari dalam tubuh kita saat kita bernapas 136 Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V
+
+
+SUMBER MATERI 4
+ID: IPAS_CHUNK_0280
+JENIS SUMBER: TEKS (materi tulisan)
+BAB: BAB 5
+TOPIK: Topik A
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Kita mampu membedakan bau kue putu dan sampah karena hidung kita, lho! Rongga hidung termasuk ke dalam organ yang berperan dalam sistem pernapasan. Yuk, kita coba mengetahui proses kerja organ pernapasan pada tubuh dengan melakukan aktivitas berikut ini. Kosakata Baru organ pernapasan: alat yang memiliki tugas melakukan aktivitas bernapas dalam tubuh manusia/hewan 130 Ilmu Pengetahuan Alam dan Sosial untuk SD Kelas V Mari Mencoba Bagaimana Paru-paru Bekerja? Alat dan bahan: 1. 1 buah botol plastik bening ukuran besar (sekitar 1,5 l); 2.
+
+
+SUMBER MATERI 5
+ID: IPAS_VISUAL_CHUNK_0162
+JENIS SUMBER: VISUAL (deskripsi diagram/gambar/tabel dari vision model)
+BAB: BAB 5
+TOPIK: Topik A
+HALAMAN: -
+KETERANGAN VISUAL: -
+
+ISI:
+Diagram Organ pernapasan manusia pada tubuh manusia Menunjukkan letak dan bagian-bagian organ pernapasan pada tubuh manusia, meliputi hidung, mulut, faring, paru-paru kanan, paru-paru kiri, alveoli, dan diafragma. Diagram anatomi tubuh manusia bagian atas yang memperlihatkan organ pernapasan internal dan eksternal. Terdapat garis penunjuk yang mengarah ke bagian hidung, mulut, faring, paru-paru kanan, paru-paru kiri, alveoli, dan diafragma. Gambar 5.1 Organ pernapasan manusia.
+
+
+================================================================================
+GENERATION CONFIG:
+--------------------------------------------------------------------------------
+max_output_tokens : 6000
+thinking_budget   : 2048
+response_mime     : application/json
+================================================================================
