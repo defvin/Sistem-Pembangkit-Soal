@@ -1,0 +1,2 @@
+Diagram berbentuk segitiga piramida yang dibagi menjadi empat tingkat secara horizontal. 
+Bagian dasar (paling bawah) berisi ilustrasi tumbuhan, rumput, dan buah-buahan dengan label 'Produsen'. Tingkat di atasnya berisi berbagai hewan seperti belalang, kupu-kupu, kelinci, dan kambing dengan label 'Konsumen tingkat 1'. Tingkat ketiga berisi hewan seperti ular, burung kecil, kadal, dan laba-laba dengan label 'Konsumen tingkat 2'. Tingkat puncak berisi burung pemangsa dengan label 'Konsumen tingkat 3'.
